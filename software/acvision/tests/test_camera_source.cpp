@@ -20,7 +20,8 @@ TEST(CameraSourceTest, UrlStreamFailureDoesNotThrow)
 
 TEST(CameraSourceTest, DeviceStreamFailureDoesNotThrow)
 {
-    ac::Camera camera(-1, ac::Resolution::VGA);
+    // A non-negative out-of-range index fails to open without selecting hardware.
+    ac::Camera camera(9999, ac::Resolution::VGA);
     cv::Mat frame;
 
     EXPECT_NO_THROW({
