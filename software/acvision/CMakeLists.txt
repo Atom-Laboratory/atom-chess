@@ -152,6 +152,7 @@ if(BUILD_TESTING)
         test_piece_detector
         test_board_geometry
         test_camera_min_max
+        test_camera_source
     )
 
     option(
