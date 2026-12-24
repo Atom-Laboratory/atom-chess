@@ -8,6 +8,7 @@
 #include "camera/camera.hpp"
 #include <opencv2/imgproc.hpp>
 #include <iostream>
+#include <string>
 #include <utility>
 #include <variant>
 
@@ -31,6 +32,17 @@ namespace
 
     return {1280, 720};
 }
+
+std::string source_to_string(const std::variant<int, std::string>& source)
+{
+    if (const auto* url = std::get_if<std::string>(&source))
+    {
+        return *url;
+    }
+
+    return std::to_string(std::get<int>(source));
+}
+
 int select_backend(Backend backend)
 {
 #ifdef _WIN32
@@ -161,7 +173,7 @@ bool Camera::capture_frame(cv::Mat& frame){
     if (!m_cap.read(frame))
     {
         std::cerr << "[ACVISION][WARNING]: Frame dropped from device "
-                  << std::get<int>(m_source) << std::endl;
+                  << source_to_string(m_source) << std::endl;
         return false;
     }
 
